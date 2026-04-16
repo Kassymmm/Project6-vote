@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project6 Vote DApp</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Децентрализованное голосование</h1>
+      <p class="subtitle">Смарт-контракт Ballot в сети BNB Smart Chain Testnet</p>
+
+      <div class="card actions">
+        <button id="connectBtn">Подключить MetaMask</button>
+        <button id="switchBtn">Переключить на BSC Testnet</button>
+        <button id="refreshBtn">Обновить данные</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Информация о подключении</h2>
+          <p><strong>Кошелёк:</strong> <span id="account">Не подключён</span></p>
+          <p><strong>Контракт:</strong> <span id="contractAddress">—</span></p>
+          <p><strong>Председатель:</strong> <span id="chairperson">—</span></p>
+          <p><strong>Победитель:</strong> <span id="winner">—</span></p>
+          <p><strong>Ваш вес голоса:</strong> <span id="weight">—</span></p>
+          <p><strong>Вы голосовали:</strong> <span id="voted">—</span></p>
+          <p><strong>Ваш делегат:</strong> <span id="delegate">—</span></p>
+        </div>
+
+        <div class="card">
+          <h2>Дать право голоса</h2>
+          <p>Эта секция работает только для председателя.</p>
+          <input id="grantAddress" placeholder="0x... адрес участника" />
+          <button id="grantBtn">Выдать право голоса</button>
+        </div>
+
+        <div class="card">
+          <h2>Делегирование</h2>
+          <input id="delegateAddress" placeholder="0x... адрес делегата" />
+          <button id="delegateBtn">Делегировать голос</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Голосование</h2>
+        <div id="proposals" class="proposal-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Журнал</h2>
+        <div id="status" class="status">Готово к работе.</div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
